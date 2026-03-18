@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist — GLAMOUR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">GLAM<span>OUR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+      <li><a href="account.html">Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="wishlist.html" class="nav-btn" style="color:var(--rose)" title="Wishlist">♥</a>
+      <button class="nav-btn" onclick="openCart()" style="position:relative" title="Cart">
+        🛍
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <span class="cart-title">Shopping Bag</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="promo-row">
+      <input class="promo-input" placeholder="Promo code" id="promoInput">
+      <button class="promo-apply" onclick="applyPromo()">Apply</button>
+    </div>
+    <div class="cart-summary" id="cartSummary"></div>
+    <button onclick="window.location.href='checkout.html'" class="cart-checkout-btn">Proceed to Checkout →</button>
+    <button class="cart-continue" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<div class="wishlist-page">
+  <div class="wishlist-inner">
+    <div class="wishlist-header">
+      <p class="section-kicker" style="text-align:center">Saved Items</p>
+      <h1 class="wishlist-title">My <em>Wishlist</em></h1>
+      <p class="wishlist-count" id="wishCount">Loading...</p>
+    </div>
+    <div class="wishlist-actions">
+      <button class="btn-primary" onclick="addAllToCart()">Add All to Cart</button>
+      <button class="btn-secondary" onclick="clearWishlist()">Clear Wishlist</button>
+      <a href="index.html#products" class="btn-secondary" style="text-decoration:none">Continue Shopping</a>
+    </div>
+    <div class="wishlist-grid" id="wishlistGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--mid)">Loading wishlist...</div>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#111;color:rgba(255,255,255,0.5);text-align:center;padding:2rem">
+  <p style="font-size:0.78rem">© 2026 <a href="index.html" style="color:var(--rose);text-decoration:none">GLAMOUR Beauty</a>. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = 'images.js';
+  s.onload = function() {
+    // Re-render everything once images are available
+    if (typeof renderProducts === 'function') renderProducts();
+    if (typeof renderCart === 'function') renderCart();
+    if (typeof renderWishlistPage === 'function') renderWishlistPage();
+    if (typeof renderCheckoutSummary === 'function') renderCheckoutSummary();
+    if (typeof renderAccountPage === 'function') renderAccountPage();
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="app.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  updateCartBadge();
+  renderCart();
+  renderWishlistPage();
+});
+</script>
+</body>
+</html>

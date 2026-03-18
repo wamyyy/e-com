@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — GLAMOUR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">GLAM<span>OUR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="account.html">Account</a></li>
+      <li><a href="wishlist.html">Wishlist</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="wishlist.html" class="nav-btn" style="color:var(--rose)" title="Wishlist">♡</a>
+      <button class="nav-btn" onclick="window.location.href='checkout.html'" style="position:relative" title="Cart">
+        🛍
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="checkout-page">
+  <div class="checkout-inner" id="checkoutInner">
+    <!-- LEFT: FORM -->
+    <div>
+      <h1 class="checkout-title">Secure <em>Checkout</em></h1>
+
+      <!-- STEP BAR -->
+      <div class="step-bar">
+        <div class="step active">
+          <div class="step-num">1</div>
+          <span>Information</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <span>Shipping</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Payment</span>
+        </div>
+      </div>
+
+      <form onsubmit="placeOrder(event)" id="checkoutForm">
+
+        <!-- CONTACT -->
+        <div class="form-section">
+          <div class="form-section-title">Contact Information</div>
+          <div class="form-row">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" placeholder="Fadwa" required>
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" placeholder="EL WAMY" required>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" placeholder="fadwa@example.ma" required>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+212 6XX XXX XXX">
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIPPING -->
+        <div class="form-section">
+          <div class="form-section-title">Shipping Address</div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Street Address</label>
+              <input type="text" placeholder="N° 12, Rue Ibn Battouta" required>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field">
+              <label>Apartment, Quartier, etc. (optional)</label>
+              <input type="text" placeholder="Résidence Al Amal, Appt 3">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>City — Ville</label>
+              <select required onchange="updateRegion(this.value)">
+                <option value="">Sélectionnez une ville</option>
+                <optgroup label="── Grand Casablanca-Settat ──">
+                  <option value="Casablanca">Casablanca</option>
+                  <option value="Settat">Settat</option>
+                  <option value="Mohammedia">Mohammedia</option>
+                  <option value="Berrechid">Berrechid</option>
+                  <option value="El Jadida">El Jadida</option>
+                </optgroup>
+                <optgroup label="── Rabat-Salé-Kénitra ──">
+                  <option value="Rabat">Rabat</option>
+                  <option value="Salé">Salé</option>
+                  <option value="Kénitra">Kénitra</option>
+                  <option value="Témara">Témara</option>
+                  <option value="Skhirat">Skhirat</option>
+                </optgroup>
+                <optgroup label="── Marrakech-Safi ──">
+                  <option value="Marrakech">Marrakech</option>
+                  <option value="Safi">Safi</option>
+                  <option value="Essaouira">Essaouira</option>
+                  <option value="Kelaa des Sraghna">Kelaa des Sraghna</option>
+                </optgroup>
+                <optgroup label="── Fès-Meknès ──">
+                  <option value="Fès">Fès</option>
+                  <option value="Meknès">Meknès</option>
+                  <option value="Ifrane">Ifrane</option>
+                  <option value="Taza">Taza</option>
+                </optgroup>
+                <optgroup label="── Tanger-Tétouan-Al Hoceïma ──">
+                  <option value="Tanger">Tanger</option>
+                  <option value="Tétouan">Tétouan</option>
+                  <option value="Al Hoceïma">Al Hoceïma</option>
+                  <option value="Chefchaouen">Chefchaouen</option>
+                  <option value="Larache">Larache</option>
+                </optgroup>
+                <optgroup label="── Souss-Massa ──">
+                  <option value="Agadir">Agadir</option>
+                  <option value="Tiznit">Tiznit</option>
+                  <option value="Taroudant">Taroudant</option>
+                  <option value="Inezgane">Inezgane</option>
+                </optgroup>
+                <optgroup label="── Oriental ──">
+                  <option value="Oujda">Oujda</option>
+                  <option value="Nador">Nador</option>
+                  <option value="Berkane">Berkane</option>
+                  <option value="Taourirt">Taourirt</option>
+                </optgroup>
+                <optgroup label="── Béni Mellal-Khénifra ──">
+                  <option value="Béni Mellal">Béni Mellal</option>
+                  <option value="Khénifra">Khénifra</option>
+                  <option value="Khouribga">Khouribga</option>
+                  <option value="Fkih Ben Salah">Fkih Ben Salah</option>
+                </optgroup>
+                <optgroup label="── Draâ-Tafilalet ──">
+                  <option value="Errachidia">Errachidia</option>
+                  <option value="Ouarzazate">Ouarzazate</option>
+                  <option value="Zagora">Zagora</option>
+                  <option value="Tinghir">Tinghir</option>
+                </optgroup>
+                <optgroup label="── Laâyoune-Sakia El Hamra ──">
+                  <option value="Laâyoune">Laâyoune</option>
+                  <option value="Boujdour">Boujdour</option>
+                </optgroup>
+                <optgroup label="── Dakhla-Oued Ed-Dahab ──">
+                  <option value="Dakhla">Dakhla</option>
+                </optgroup>
+                <optgroup label="── Guelmim-Oued Noun ──">
+                  <option value="Guelmim">Guelmim</option>
+                  <option value="Tan-Tan">Tan-Tan</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label>Région</label>
+              <select id="regionSelect" required>
+                <option value="">Région (auto)</option>
+                <option value="Grand Casablanca-Settat">Grand Casablanca-Settat</option>
+                <option value="Rabat-Salé-Kénitra">Rabat-Salé-Kénitra</option>
+                <option value="Marrakech-Safi">Marrakech-Safi</option>
+                <option value="Fès-Meknès">Fès-Meknès</option>
+                <option value="Tanger-Tétouan-Al Hoceïma">Tanger-Tétouan-Al Hoceïma</option>
+                <option value="Souss-Massa">Souss-Massa</option>
+                <option value="Oriental">Oriental</option>
+                <option value="Béni Mellal-Khénifra">Béni Mellal-Khénifra</option>
+                <option value="Draâ-Tafilalet">Draâ-Tafilalet</option>
+                <option value="Laâyoune-Sakia El Hamra">Laâyoune-Sakia El Hamra</option>
+                <option value="Dakhla-Oued Ed-Dahab">Dakhla-Oued Ed-Dahab</option>
+                <option value="Guelmim-Oued Noun">Guelmim-Oued Noun</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row three">
+            <div class="field">
+              <label>Code Postal</label>
+              <input type="text" placeholder="20000" maxlength="5" required>
+            </div>
+            <div class="field" style="grid-column:span 2">
+              <label>Country — Pays</label>
+              <select>
+                <option value="MA" selected>🇲🇦 Maroc</option>
+                <option value="DZ">🇩🇿 Algérie</option>
+                <option value="TN">🇹🇳 Tunisie</option>
+                <option value="FR">🇫🇷 France</option>
+                <option value="ES">🇪🇸 Espagne</option>
+                <option value="BE">🇧🇪 Belgique</option>
+                <option value="NL">🇳🇱 Pays-Bas</option>
+                <option value="US">🇺🇸 États-Unis</option>
+                <option value="CA">🇨🇦 Canada</option>
+                <option value="UK">🇬🇧 Royaume-Uni</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIPPING METHOD -->
+        <div class="form-section">
+          <div class="form-section-title">Shipping Method</div>
+          <div class="payment-methods shipping-methods-wrap">
+            <div class="pay-method selected" onclick="selectShippingMethod(this, 'standard')" style="text-align:left;padding:1rem;cursor:pointer">
+              <div style="font-weight:600;font-size:0.85rem;margin-bottom:0.2rem">Standard Shipping</div>
+              <div style="font-size:0.75rem;color:var(--mid)">5–7 jours ouvrables</div>
+              <div style="font-size:0.8rem;font-weight:600;margin-top:0.3rem;color:#22c55e">Gratuit dès 500 DH</div>
+            </div>
+            <div class="pay-method" onclick="selectShippingMethod(this, 'express')" style="text-align:left;padding:1rem;cursor:pointer">
+              <div style="font-weight:600;font-size:0.85rem;margin-bottom:0.2rem">Express Shipping</div>
+              <div style="font-size:0.75rem;color:var(--mid)">2–3 jours ouvrables</div>
+              <div style="font-size:0.8rem;font-weight:600;margin-top:0.3rem">129 DH</div>
+            </div>
+            <div class="pay-method" onclick="selectShippingMethod(this, 'overnight')" style="text-align:left;padding:1rem;cursor:pointer">
+              <div style="font-weight:600;font-size:0.85rem;margin-bottom:0.2rem">Overnight</div>
+              <div style="font-size:0.75rem;color:var(--mid)">Lendemain garanti</div>
+              <div style="font-size:0.8rem;font-weight:600;margin-top:0.3rem">249 DH</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="form-section">
+          <div class="form-section-title">Payment Method</div>
+          <div class="payment-methods">
+            <div class="pay-method selected" onclick="selectPaymentType(this,'card')" data-method="card">
+              <span style="font-size:1.5rem;display:block;margin-bottom:0.3rem">💳</span>
+              Credit Card
+            </div>
+            <div class="pay-method" onclick="selectPaymentType(this,'paypal')" data-method="paypal">
+              <span style="font-size:1.5rem;display:block;margin-bottom:0.3rem">🅿</span>
+              PayPal
+            </div>
+            <div class="pay-method" onclick="selectPaymentType(this,'apple')" data-method="apple">
+              <span style="font-size:1.5rem;display:block;margin-bottom:0.3rem">🍎</span>
+              Apple Pay
+            </div>
+            <div class="pay-method" onclick="selectPaymentType(this,'google')" data-method="google">
+              <span style="font-size:1.5rem;display:block;margin-bottom:0.3rem">G</span>
+              Google Pay
+            </div>
+          </div>
+
+          <div id="cardFields">
+            <div class="form-row full">
+              <div class="field">
+                <label>Card Number</label>
+                <input type="text" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCard(this)">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Expiry Date</label>
+                <input type="text" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)">
+              </div>
+              <div class="field">
+                <label>CVV</label>
+                <input type="text" placeholder="123" maxlength="4">
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="field">
+                <label>Name on Card</label>
+                <input type="text" placeholder="Sarah Johnson">
+              </div>
+            </div>
+          </div>
+
+          <div id="altPayMessage" style="display:none;text-align:center;padding:2rem;color:var(--mid);font-size:0.88rem">
+            You will be redirected to complete your payment securely.
+          </div>
+        </div>
+
+        <button type="submit" class="place-order-btn">
+          🔒 Place Order Securely
+        </button>
+        <p class="security-note">🔒 256-bit SSL encryption · Your payment information is secure</p>
+      </form>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div>
+      <div class="order-summary">
+        <div class="order-summary-title">Order Summary</div>
+        <div class="order-items" id="orderItemsList"></div>
+        <div class="promo-section">
+          <input placeholder="Promo code (try GLAMOUR15)" id="checkoutPromoInput">
+          <button onclick="applyCheckoutPromo()">Apply</button>
+        </div>
+        <div class="order-totals" id="orderTotals"></div>
+        <div style="margin-top:1.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+          <div class="pay-icon" style="padding:0.4rem 0.8rem">VISA</div>
+          <div class="pay-icon" style="padding:0.4rem 0.8rem">MC</div>
+          <div class="pay-icon" style="padding:0.4rem 0.8rem">AMEX</div>
+          <div class="pay-icon" style="padding:0.4rem 0.8rem">PayPal</div>
+          <div class="pay-icon" style="padding:0.4rem 0.8rem">Apple Pay</div>
+        </div>
+        <div style="text-align:center;margin-top:1rem;font-size:0.72rem;color:var(--mid)">
+          Free returns within 30 days · Secure checkout
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = 'images.js';
+  s.onload = function() {
+    // Re-render everything once images are available
+    if (typeof renderProducts === 'function') renderProducts();
+    if (typeof renderCart === 'function') renderCart();
+    if (typeof renderWishlistPage === 'function') renderWishlistPage();
+    if (typeof renderCheckoutSummary === 'function') renderCheckoutSummary();
+    if (typeof renderAccountPage === 'function') renderAccountPage();
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="app.js"></script>
+<script>
+function selectPaymentType(el, method) {
+  // Only select within payment type section (not shipping)
+  const parent = el.closest('.payment-methods');
+  if (parent) parent.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  const cardFields = document.getElementById('cardFields');
+  const altMsg = document.getElementById('altPayMessage');
+  if (method === 'card') {
+    cardFields.style.display = 'block';
+    altMsg.style.display = 'none';
+  } else {
+    cardFields.style.display = 'none';
+    altMsg.style.display = 'block';
+  }
+}
+
+function formatCard(input) {
+  let val = input.value.replace(/\D/g, '').substring(0, 16);
+  input.value = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+}
+
+function formatExpiry(input) {
+  let val = input.value.replace(/\D/g, '').substring(0, 4);
+  if (val.length >= 2) val = val.substring(0, 2) + ' / ' + val.substring(2);
+  input.value = val;
+}
+
+// Auto-fill Région when city is selected
+const CITY_REGION = {
+  'Casablanca':'Grand Casablanca-Settat','Settat':'Grand Casablanca-Settat',
+  'Mohammedia':'Grand Casablanca-Settat','Berrechid':'Grand Casablanca-Settat',
+  'El Jadida':'Grand Casablanca-Settat',
+  'Rabat':'Rabat-Salé-Kénitra','Salé':'Rabat-Salé-Kénitra',
+  'Kénitra':'Rabat-Salé-Kénitra','Témara':'Rabat-Salé-Kénitra',
+  'Skhirat':'Rabat-Salé-Kénitra',
+  'Marrakech':'Marrakech-Safi','Safi':'Marrakech-Safi',
+  'Essaouira':'Marrakech-Safi','Kelaa des Sraghna':'Marrakech-Safi',
+  'Fès':'Fès-Meknès','Meknès':'Fès-Meknès',
+  'Ifrane':'Fès-Meknès','Taza':'Fès-Meknès',
+  'Tanger':'Tanger-Tétouan-Al Hoceïma','Tétouan':'Tanger-Tétouan-Al Hoceïma',
+  'Al Hoceïma':'Tanger-Tétouan-Al Hoceïma','Chefchaouen':'Tanger-Tétouan-Al Hoceïma',
+  'Larache':'Tanger-Tétouan-Al Hoceïma',
+  'Agadir':'Souss-Massa','Tiznit':'Souss-Massa',
+  'Taroudant':'Souss-Massa','Inezgane':'Souss-Massa',
+  'Oujda':'Oriental','Nador':'Oriental',
+  'Berkane':'Oriental','Taourirt':'Oriental',
+  'Béni Mellal':'Béni Mellal-Khénifra','Khénifra':'Béni Mellal-Khénifra',
+  'Khouribga':'Béni Mellal-Khénifra','Fkih Ben Salah':'Béni Mellal-Khénifra',
+  'Errachidia':'Draâ-Tafilalet','Ouarzazate':'Draâ-Tafilalet',
+  'Zagora':'Draâ-Tafilalet','Tinghir':'Draâ-Tafilalet',
+  'Laâyoune':'Laâyoune-Sakia El Hamra','Boujdour':'Laâyoune-Sakia El Hamra',
+  'Dakhla':'Dakhla-Oued Ed-Dahab',
+  'Guelmim':'Guelmim-Oued Noun','Tan-Tan':'Guelmim-Oued Noun',
+};
+
+function updateRegion(city) {
+  const regionSelect = document.getElementById('regionSelect');
+  if (!regionSelect || !city) return;
+  const region = CITY_REGION[city];
+  if (region) {
+    for (let opt of regionSelect.options) {
+      if (opt.value === region) { opt.selected = true; break; }
+    }
+    regionSelect.style.transition = 'border-color 0.3s, box-shadow 0.3s';
+    regionSelect.style.borderColor = 'var(--rose)';
+    regionSelect.style.boxShadow = '0 0 0 3px rgba(196,97,111,0.15)';
+    setTimeout(() => {
+      regionSelect.style.borderColor = '';
+      regionSelect.style.boxShadow = '';
+    }, 1400);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  updateCartBadge();
+  // Init: default to standard shipping
+  selectedShippingMethod = 'standard';
+  renderCheckoutSummary();
+});
+
+function applyCheckoutPromo() {
+  const input = document.getElementById('checkoutPromoInput');
+  if (!input) return;
+  const code = input.value.trim().toUpperCase();
+  const PROMO_CODES = { 'GLAMOUR15': 0.15, 'BEAUTY20': 0.20, 'SAVE10': 0.10 };
+  if (PROMO_CODES[code]) {
+    appliedPromo = PROMO_CODES[code];
+    showToast(`✓ ${Math.round(appliedPromo*100)}% de réduction appliquée !`);
+    input.value = code + ' ✓';
+    input.disabled = true;
+    renderCheckoutSummary();
+  } else {
+    showToast('Code promo invalide. Essayez GLAMOUR15');
+    input.classList.add('error');
+    setTimeout(() => input.classList.remove('error'), 1500);
+  }
+}
+</script>
+</body>
+</html>
